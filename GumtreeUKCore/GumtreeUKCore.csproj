@@ -1,0 +1,213 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{056119DF-B735-4389-8582-16176D845B76}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>GumtreeUKCore</RootNamespace>
+    <AssemblyName>GumtreeUKCore</AssemblyName>
+    <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="CefSharp">
+      <HintPath>..\..\GumtreeDominator\packages\CefSharp.Common.107.1.120\lib\net452\CefSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="CefSharp.BrowserSubprocess, Version=107.1.120.0, Culture=neutral, PublicKeyToken=40c4b6fc221f4138, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\gumtreedominator\packages\CefSharp.Common.107.1.120\CefSharp\x86\CefSharp.BrowserSubprocess.exe</HintPath>
+    </Reference>
+    <Reference Include="CefSharp.BrowserSubprocess.Core">
+      <HintPath>..\..\GumtreeDominator\packages\CefSharp.Common.107.1.120\CefSharp\x86\CefSharp.BrowserSubprocess.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="CefSharp.Core">
+      <HintPath>..\..\GumtreeDominator\packages\CefSharp.Common.107.1.120\lib\net452\CefSharp.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="CefSharp.Wpf">
+      <HintPath>..\..\GumtreeDominator\packages\CefSharp.Wpf.107.1.120\lib\net452\CefSharp.Wpf.dll</HintPath>
+    </Reference>
+    <Reference Include="CommonServiceLocator, Version=2.0.5.0, Culture=neutral, PublicKeyToken=489b6accfaf20ef0, processorArchitecture=MSIL">
+      <HintPath>..\..\gumtreedominator\packages\CommonServiceLocator.2.0.5\lib\net46\CommonServiceLocator.dll</HintPath>
+    </Reference>
+    <Reference Include="HtmlAgilityPack, Version=1.11.24.0, Culture=neutral, PublicKeyToken=bd319b19eaf3b43a, processorArchitecture=MSIL">
+      <HintPath>..\..\GumtreeDominator\packages\HtmlAgilityPack.1.11.24\lib\Net45\HtmlAgilityPack.dll</HintPath>
+    </Reference>
+    <Reference Include="MahApps.Metro">
+      <HintPath>..\..\gumtreedominator\packages\MahApps.Metro.1.6.5\lib\net45\MahApps.Metro.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=12.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\..\gumtreedominator\packages\Newtonsoft.Json.12.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="NLog">
+      <HintPath>..\..\gumtreedominator\packages\NLog.4.7.4\lib\monoandroid44\NLog.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="protobuf-net">
+      <HintPath>..\..\gumtreedominator\packages\protobuf-net.2.3.7\lib\net40\protobuf-net.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=4.0.4.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\GumtreeDominator\packages\System.Runtime.CompilerServices.Unsafe.4.5.2\lib\netstandard1.0\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\GumtreeDominator\packages\System.Threading.Tasks.Extensions.4.5.2\lib\portable-net45+win8+wp8+wpa81\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ValueTuple, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\gumtreedominator\packages\System.ValueTuple.4.5.0\lib\net461\System.ValueTuple.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows.Interactivity, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\GumtreeDominator\packages\Prism.Wpf.7.2.0.1422\lib\net45\System.Windows.Interactivity.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Unity.Abstractions, Version=5.11.1.0, Culture=neutral, PublicKeyToken=489b6accfaf20ef0, processorArchitecture=MSIL">
+      <HintPath>..\..\GumtreeDominator\packages\Unity.Abstractions.5.11.1\lib\net46\Unity.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.Container, Version=5.11.1.0, Culture=neutral, PublicKeyToken=489b6accfaf20ef0, processorArchitecture=MSIL">
+      <HintPath>..\..\GumtreeDominator\packages\Unity.Container.5.11.1\lib\net46\Unity.Container.dll</HintPath>
+    </Reference>
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Class1.cs" />
+    <Compile Include="DbMigrations\UkAccountDbMigrations.cs" />
+    <Compile Include="DbMigrations\UkCampaignDbMigrations.cs" />
+    <Compile Include="DbMigrations\UkDbMigrationUnityExtension.cs" />
+    <Compile Include="Interface\IUkBaseFactory.cs" />
+    <Compile Include="Interface\IUkReportFactory.cs" />
+    <Compile Include="Interface\IUkUtilityFactory.cs" />
+    <Compile Include="Interface\IUkViewCampaign.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="UKFactories\UkAccountDbConnection.cs" />
+    <Compile Include="UKFactories\UkAccountSelectorFactory.cs" />
+    <Compile Include="UKFactories\UkAccountUpdateFactory.cs" />
+    <Compile Include="UKFactories\UkCampaignDbConnection.cs" />
+    <Compile Include="UKFactories\UkJobProcessFactory.cs" />
+    <Compile Include="UKFactories\UkNetworkCoreFactory.cs" />
+    <Compile Include="UKFactories\UkQueryScraperFactory.cs" />
+    <Compile Include="UKFactories\UkReportFactory.cs" />
+    <Compile Include="UKFactories\UkUtilityFactory.cs" />
+    <Compile Include="UKLibrary\BrowserManager\BrowserUtilities.cs" />
+    <Compile Include="UKLibrary\BrowserManager\UkBrowserManager.cs" />
+    <Compile Include="UKLibrary\DAL\DbAccountService.cs" />
+    <Compile Include="UKLibrary\DAL\DbCampaignService.cs" />
+    <Compile Include="UKLibrary\DAL\DbGlobalService.cs" />
+    <Compile Include="UKLibrary\LogInProcess.cs" />
+    <Compile Include="UKLibrary\Processors\AdPosts\BaseAdPostProcessor.cs" />
+    <Compile Include="UKLibrary\Processors\BaseUkProcessor.cs" />
+    <Compile Include="UKLibrary\Processors\Data\BaseUkDataProcessor.cs" />
+    <Compile Include="UKLibrary\Processors\Data\DataProcessor.cs" />
+    <Compile Include="UKLibrary\Processors\IQueryProcessor.cs" />
+    <Compile Include="UKLibrary\Processors\PropertyProcessor\BaseUkPropertyProcessor.cs" />
+    <Compile Include="UKLibrary\Processors\PropertyProcessor\PropertyForSaleProcessor.cs" />
+    <Compile Include="UKLibrary\Processors\PropertyProcessor\PropertyToRentProcessor.cs" />
+    <Compile Include="UKLibrary\Process\AdPost\AdPostProcess.cs" />
+    <Compile Include="UKLibrary\Process\CarScraperProcess.cs" />
+    <Compile Include="UKLibrary\Process\CommunityScraperProcess.cs" />
+    <Compile Include="UKLibrary\Process\JobsScraperProcess.cs" />
+    <Compile Include="UKLibrary\Process\PetsScraperProcess.cs" />
+    <Compile Include="UKLibrary\Process\PropertyProcess\PropertyScraperForSaleProcess.cs" />
+    <Compile Include="UKLibrary\Process\PropertyProcess\PropertyScraperProcess.cs" />
+    <Compile Include="UKLibrary\Process\PropertyProcess\PropertyScraperToRentProcess.cs" />
+    <Compile Include="UKLibrary\Process\SaleScraperProcess.cs" />
+    <Compile Include="UKLibrary\Process\ScraperProcess.cs" />
+    <Compile Include="UKLibrary\Process\ServicesScraperProcess.cs" />
+    <Compile Include="UKLibrary\UkFunct.cs" />
+    <Compile Include="UKLibrary\UkJobProcess.cs" />
+    <Compile Include="UKLibrary\UkScraperActionTables.cs" />
+    <Compile Include="UKModel\AccountDetailsSelectorModel.cs" />
+    <Compile Include="UKModel\AccountModel.cs" />
+    <Compile Include="UKModel\AdPostModel.cs" />
+    <Compile Include="UKModel\DataScraperModel.cs" />
+    <Compile Include="UKModel\ModuleSetting.cs" />
+    <Compile Include="UKModel\UkData.cs" />
+    <Compile Include="UKModel\UkScrapedData.cs" />
+    <Compile Include="UKModel\UkScrapeResult.cs" />
+    <Compile Include="UKModel\UKScraperModel.cs" />
+    <Compile Include="UkRequest\UkHttpHelper.cs" />
+    <Compile Include="UkResponseHandler\AdPostResponseHandler.cs" />
+    <Compile Include="UkResponseHandler\CarScraperResponseHandler.cs" />
+    <Compile Include="UkResponseHandler\CommunityScraperResponseHandler.cs" />
+    <Compile Include="UkResponseHandler\DataResponseHandler.cs" />
+    <Compile Include="UkResponseHandler\JobsScraperResponseHandler.cs" />
+    <Compile Include="UkResponseHandler\JsonHandler.cs" />
+    <Compile Include="UkResponseHandler\LogInResponseHandler.cs" />
+    <Compile Include="UkResponseHandler\MainPageResponseHandler.cs" />
+    <Compile Include="UkResponseHandler\PaginationResponseHandler.cs" />
+    <Compile Include="UkResponseHandler\PetsScraperResponseHandler.cs" />
+    <Compile Include="UkResponseHandler\PropertyResponseHandler\PropertyScraperForSaleResponseHandler.cs" />
+    <Compile Include="UkResponseHandler\PropertyResponseHandler\PropertyScraperResponseHandler.cs" />
+    <Compile Include="UkResponseHandler\PropertyResponseHandler\PropertyScraperToRentResponseHandler.cs" />
+    <Compile Include="UkResponseHandler\ResponseHandler.cs" />
+    <Compile Include="UkResponseHandler\SaleScraperResponseHandler.cs" />
+    <Compile Include="UkResponseHandler\ServicesScraperResponseHandler.cs" />
+    <Compile Include="UKUtility\ConstantHelpDetails.cs" />
+    <Compile Include="UKUtility\Global.cs" />
+    <Compile Include="UKUtility\HtmlAgilityHelper.cs" />
+    <Compile Include="UKUtility\Macros.cs" />
+    <Compile Include="UKUtility\UkBaseFactoryBuilder.cs" />
+    <Compile Include="UKUtility\UkInitialize.cs" />
+    <Compile Include="UKUtility\UkStaticClass.cs" />
+    <Compile Include="UKViewModel\AdPoster\AdPostViewModel.cs" />
+    <Compile Include="UKViewModel\Scraper\DataScraperViewModel.cs" />
+    <Compile Include="UKViewModel\Scraper\PropertyScraperViewModel.cs" />
+    <Compile Include="UKViewModel\UKScraperViewModel.cs" />
+    <Compile Include="UnityContainers\UkJobProcessUnityExtension.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Report\" />
+    <Folder Include="Request\" />
+    <Folder Include="Response\" />
+    <Folder Include="ScraperClass\UKScraper\" />
+    <Folder Include="Settings\" />
+    <Folder Include="UKEnums\" />
+    <Folder Include="Utility\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\GumtreeDominator\EmbeddedBrowser\EmbeddedBrowser.csproj">
+      <Project>{21f00635-aaf7-466b-9214-a830ea9c8963}</Project>
+      <Name>EmbeddedBrowser</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\GumtreeDominator\GumtreeDominatorCore\GumtreeDominatorCore.csproj">
+      <Project>{3FE539B0-70D8-4D0C-85F3-85DBA5C574C9}</Project>
+      <Name>GumtreeDominatorCore</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\gumtreedominator\GumtreeDominatorUIUtility\GumtreeDominatorUIUtility.csproj">
+      <Project>{83b660c8-0ec0-45c0-8d77-23c340fb51a9}</Project>
+      <Name>GumtreeDominatorUIUtility</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

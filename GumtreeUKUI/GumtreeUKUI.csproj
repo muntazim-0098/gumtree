@@ -1,0 +1,327 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{7461D154-8561-4BE0-8E90-EA8D6D894C4C}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>GumtreeUKUI</RootNamespace>
+    <AssemblyName>GumtreeUKUI</AssemblyName>
+    <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SignManifests>false</SignManifests>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestCertificateThumbprint>74AA34850385A8B0C8B56C8AE4141FD3EFBBB125</ManifestCertificateThumbprint>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestKeyFile>ComodoCertificate.pfx</ManifestKeyFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="CommonServiceLocator, Version=2.0.5.0, Culture=neutral, PublicKeyToken=489b6accfaf20ef0, processorArchitecture=MSIL">
+      <HintPath>..\..\gumtreedominator\packages\CommonServiceLocator.2.0.5\lib\net46\CommonServiceLocator.dll</HintPath>
+    </Reference>
+    <Reference Include="ControlzEx, Version=3.0.2.4, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\GumtreeDominator\packages\ControlzEx.3.0.2.4\lib\net45\ControlzEx.dll</HintPath>
+    </Reference>
+    <Reference Include="MahApps.Metro, Version=1.6.5.1, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\gumtreedominator\packages\MahApps.Metro.1.6.5\lib\net46\MahApps.Metro.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=12.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\..\gumtreedominator\packages\Newtonsoft.Json.12.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="NLog">
+      <HintPath>..\..\gumtreedominator\packages\NLog.4.7.4\lib\net45\NLog.dll</HintPath>
+    </Reference>
+    <Reference Include="Prism, Version=7.2.0.1422, Culture=neutral, PublicKeyToken=40ee6c3a2184dc59, processorArchitecture=MSIL">
+      <HintPath>..\..\GumtreeDominator\packages\Prism.Core.7.2.0.1422\lib\net45\Prism.dll</HintPath>
+    </Reference>
+    <Reference Include="Prism.Unity.Wpf, Version=7.2.0.1422, Culture=neutral, PublicKeyToken=40ee6c3a2184dc59, processorArchitecture=MSIL">
+      <HintPath>..\..\GumtreeDominator\packages\Prism.Unity.7.2.0.1422\lib\net45\Prism.Unity.Wpf.dll</HintPath>
+    </Reference>
+    <Reference Include="Prism.Wpf, Version=7.2.0.1422, Culture=neutral, PublicKeyToken=40ee6c3a2184dc59, processorArchitecture=MSIL">
+      <HintPath>..\..\GumtreeDominator\packages\Prism.Wpf.7.2.0.1422\lib\net45\Prism.Wpf.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=4.0.4.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\GumtreeDominator\packages\System.Runtime.CompilerServices.Unsafe.4.5.2\lib\netstandard1.0\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\GumtreeDominator\packages\System.Threading.Tasks.Extensions.4.5.2\lib\portable-net45+win8+wp8+wpa81\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ValueTuple, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\gumtreedominator\packages\System.ValueTuple.4.5.0\lib\net461\System.ValueTuple.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows" />
+    <Reference Include="System.Windows.Interactivity, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\GumtreeDominator\packages\Prism.Wpf.7.2.0.1422\lib\net45\System.Windows.Interactivity.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="Unity.Abstractions, Version=5.11.1.0, Culture=neutral, PublicKeyToken=489b6accfaf20ef0, processorArchitecture=MSIL">
+      <HintPath>..\..\GumtreeDominator\packages\Unity.Abstractions.5.11.1\lib\net46\Unity.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.Container, Version=5.11.1.0, Culture=neutral, PublicKeyToken=489b6accfaf20ef0, processorArchitecture=MSIL">
+      <HintPath>..\..\GumtreeDominator\packages\Unity.Container.5.11.1\lib\net46\Unity.Container.dll</HintPath>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Compile Include="CustomControl\AccountReport.xaml.cs">
+      <DependentUpon>AccountReport.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Factories\UkNetworkCollectionFactory.cs" />
+    <Compile Include="IoC\UkContainerExtension.cs" />
+    <Compile Include="IoC\UkDominatorModule.cs" />
+    <Compile Include="Modules\GumtreePrismModule.cs" />
+    <Compile Include="Report\AdPostDetailsReport.cs" />
+    <Compile Include="Report\CarScraperDetails.cs" />
+    <Compile Include="Report\CommunityScraperDetails.cs" />
+    <Compile Include="Report\DataScraperDetails.cs" />
+    <Compile Include="Report\JobsScraperDetails.cs" />
+    <Compile Include="Report\PetsScraperDetails.cs" />
+    <Compile Include="Report\PropertyScraperDetails.cs" />
+    <Compile Include="Report\SaleScraperDetails.cs" />
+    <Compile Include="Report\ServicesScraperDetails.cs" />
+    <Compile Include="TabManager\AccountTab.xaml.cs">
+      <DependentUpon>AccountTab.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="TabManager\AdPostTab.xaml.cs">
+      <DependentUpon>AdPostTab.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="TabManager\CampaignsTab.xaml.cs">
+      <DependentUpon>CampaignsTab.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="TabManager\ScraperTab.xaml.cs">
+      <DependentUpon>ScraperTab.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="TabManager\SettingsTab.xaml.cs">
+      <DependentUpon>SettingsTab.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UkCoreLibrary\UkAccountCountFactory.cs" />
+    <Compile Include="UkCoreLibrary\UkAccountToolsFactory.cs" />
+    <Compile Include="UkCoreLibrary\UkCoreBuilder.cs" />
+    <Compile Include="UkCoreLibrary\UkInitialiser.cs" />
+    <Compile Include="UkCoreLibrary\UkTabHandlerFactory.cs" />
+    <Compile Include="UkCoreLibrary\UkViewCampaignsFactory.cs" />
+    <Compile Include="UkViews\AddPost\AdPosts.xaml.cs">
+      <DependentUpon>AdPosts.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UkViews\Scraper\CarsScraper.xaml.cs">
+      <DependentUpon>CarsScraper.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UkViews\Scraper\CommunityScraper.xaml.cs">
+      <DependentUpon>CommunityScraper.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UkViews\Scraper\DataScraper.xaml.cs">
+      <DependentUpon>DataScraper.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UkViews\Scraper\JobsScraper.xaml.cs">
+      <DependentUpon>JobsScraper.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UkViews\Scraper\PetsScraper.xaml.cs">
+      <DependentUpon>PetsScraper.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UkViews\Scraper\PropertyScraper.xaml.cs">
+      <DependentUpon>PropertyScraper.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UkViews\Scraper\SaleScraper.xaml.cs">
+      <DependentUpon>SaleScraper.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UkViews\Scraper\ServicesScraper.xaml.cs">
+      <DependentUpon>ServicesScraper.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UkViews\Scraper\UserScraper.cs" />
+    <Compile Include="Utility\AdPosts\AdPostsBaseFactory.cs" />
+    <Compile Include="Utility\AdPosts\AdPostsReport.cs" />
+    <Compile Include="Utility\AdPosts\AdPostViewCampaign.cs" />
+    <Compile Include="Utility\CarScraper\CarScraperBaseFactory.cs" />
+    <Compile Include="Utility\CarScraper\CarScraperReport.cs" />
+    <Compile Include="Utility\CarScraper\CarScraperViewCampaign.cs" />
+    <Compile Include="Utility\CommunityScraper\CommunityScraperBaseFactory.cs" />
+    <Compile Include="Utility\CommunityScraper\CommunityScraperReport.cs" />
+    <Compile Include="Utility\CommunityScraper\CommunityScraperViewCampaign.cs" />
+    <Compile Include="Utility\Data\DataScraperBaseFactory.cs" />
+    <Compile Include="Utility\Data\DataScraperReport.cs" />
+    <Compile Include="Utility\Data\DataScraperViewCampaign.cs" />
+    <Compile Include="Utility\JobsScraper\JobsScraperBaseFactory.cs" />
+    <Compile Include="Utility\JobsScraper\JobsScraperReport.cs" />
+    <Compile Include="Utility\JobsScraper\JobsScraperViewCampaign.cs" />
+    <Compile Include="Utility\PetsScraper\PetsScraperBaseFactory.cs" />
+    <Compile Include="Utility\PetsScraper\PetsScraperReport.cs" />
+    <Compile Include="Utility\PetsScraper\PetsScraperViewCampaign.cs" />
+    <Compile Include="Utility\PropertyScraper\ForSale\PropertyScraperForSaleBaseFactory.cs" />
+    <Compile Include="Utility\PropertyScraper\ForSale\PropertyScraperForSaleReport.cs" />
+    <Compile Include="Utility\PropertyScraper\ForSale\PropertyScraperForSaleViewCampaign.cs" />
+    <Compile Include="Utility\PropertyScraper\PropertyScraperBaseFactory.cs" />
+    <Compile Include="Utility\PropertyScraper\PropertyScraperReport.cs" />
+    <Compile Include="Utility\PropertyScraper\PropertyScraperViewCampaign.cs" />
+    <Compile Include="Utility\PropertyScraper\ToRent\PropertyScraperToRentBaseFactory.cs" />
+    <Compile Include="Utility\PropertyScraper\ToRent\PropertyScraperToRentReport.cs" />
+    <Compile Include="Utility\PropertyScraper\ToRent\PropertyScraperToRentViewCampaign.cs" />
+    <Compile Include="Utility\SaleScraper\SaleScraperBaseFactory.cs" />
+    <Compile Include="Utility\SaleScraper\SaleScraperReport.cs" />
+    <Compile Include="Utility\SaleScraper\SaleScraperViewCampaign.cs" />
+    <Compile Include="Utility\ServicesScraper\ServicesScraperBaseFactory.cs" />
+    <Compile Include="Utility\ServicesScraper\ServicesScraperReport.cs" />
+    <Compile Include="Utility\ServicesScraper\ServicesScraperViewCampaign.cs" />
+    <Compile Include="ViewModel\AccountDetailsSelectorViewModel.cs" />
+    <Page Include="CustomControl\AccountReport.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="MainWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="MainWindow.xaml.cs">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Page Include="TabManager\AccountTab.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="TabManager\AdPostTab.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="TabManager\CampaignsTab.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="TabManager\ScraperTab.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="TabManager\SettingsTab.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UkViews\AddPost\AdPosts.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UkViews\Scraper\CarsScraper.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UkViews\Scraper\CommunityScraper.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UkViews\Scraper\DataScraper.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UkViews\Scraper\JobsScraper.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UkViews\Scraper\PetsScraper.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UkViews\Scraper\PropertyScraper.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UkViews\Scraper\SaleScraper.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UkViews\Scraper\ServicesScraper.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="ComodoCertificate.pfx" />
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <ProjectReference Include="..\..\GumtreeDominator\GumtreeDominatorCore\GumtreeDominatorCore.csproj">
+      <Project>{3FE539B0-70D8-4D0C-85F3-85DBA5C574C9}</Project>
+      <Name>GumtreeDominatorCore</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\GumtreeDominator\GumtreeDominatorUIUtility\GumtreeDominatorUIUtility.csproj">
+      <Project>{83b660c8-0ec0-45c0-8d77-23c340fb51a9}</Project>
+      <Name>GumtreeDominatorUIUtility</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\GumtreeUKCore\GumtreeUKCore.csproj">
+      <Project>{056119DF-B735-4389-8582-16176D845B76}</Project>
+      <Name>GumtreeUKCore</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

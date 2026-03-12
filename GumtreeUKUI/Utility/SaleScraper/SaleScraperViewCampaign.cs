@@ -1,0 +1,41 @@
+﻿using GumtreeDominatorCore.Enums;
+using GumtreeDominatorCore.Models;
+using GumtreeDominatorCore.Utility;
+using GumtreeUKCore.Interface;
+using GumtreeUKCore.UKModel;
+using Newtonsoft.Json;
+using System;
+using System.Globalization;
+using System.Windows;
+
+namespace GumtreeUKUI.Utility.SaleScraper
+{
+    public class SaleScraperViewCampaign : IUkViewCampaign
+    {
+        public void ManageCampaign(TemplateModel templateDetails, CampaignDetails campaignDetails,
+           bool isEditCampaignName,
+           Visibility cancelEditVisibility, string campaignButtonContent, string templateId)
+        {
+            var objComment = UkViews.Scraper.SaleScraper.GetSingeltonObjectSaleScraperConfig();
+
+            if (campaignButtonContent == ConstantVariable.CreateCampaign())
+                objComment.CampaignName =
+                    $"{SocialNetworks.UK} {campaignDetails.SubModule} [{DateTime.Now.ToString(CultureInfo.InvariantCulture)}]";
+
+            objComment.IsEditCampaignName = isEditCampaignName;
+            objComment.CampaignButtonContent = campaignButtonContent;
+            objComment.CancelEditVisibility = cancelEditVisibility;
+            objComment.TemplateId = templateId;
+            objComment.CampaignName = campaignDetails.CampaignName;
+            objComment.SelectedAccountCount = campaignDetails.SelectedAccountList.Count +
+                                              $" {"LangKeyAccountSelected".FromResourceDictionary()}";
+            objComment.DataScraperFooter.list_SelectedAccounts = campaignDetails.SelectedAccountList;
+            objComment.ObjViewModel.DataScraperModel =
+                JsonConvert.DeserializeObject<DataScraperModel>(templateDetails.ActivitySettings);
+
+            objComment.MainGrid.DataContext = objComment.ObjViewModel;
+
+            TabSwitcher.ChangeTabIndex(1, 1);
+        }
+    }
+}
