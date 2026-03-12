@@ -1,0 +1,27 @@
+﻿<UserControl x:Class="GumtreeAUSUI.TabManager.AusAdPostTab"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:GumtreeAUSUI.TabManager"
+           mc:Ignorable="d"
+             xmlns:controls="http://metro.mahapps.com/winfx/xaml/controls">
+    <Grid Background="{DynamicResource UserControlBackgroundBrush}">
+        <TabControl x:Name="PostScraperTabs" TabStripPlacement="Left"
+                    ItemContainerStyle="{StaticResource TabItemStyle}"
+                    controls:TabControlHelper.Underlined="SelectedTabItem" Template="{StaticResource LeftTabstyle}">
+            <TabControl.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel>
+                        <TextBlock Text="{Binding Title}" />
+                    </StackPanel>
+                </DataTemplate>
+            </TabControl.ItemTemplate>
+            <TabControl.ContentTemplate>
+                <DataTemplate>
+                    <UserControl Content="{Binding Content.Value}" />
+                </DataTemplate>
+            </TabControl.ContentTemplate>
+        </TabControl>
+    </Grid>
+</UserControl>

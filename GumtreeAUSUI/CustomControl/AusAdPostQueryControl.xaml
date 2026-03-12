@@ -1,0 +1,542 @@
+﻿<UserControl x:Class="GumtreeAUSUI.CustomControl.AusAdPostQueryControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:GumtreeAUSUI.CustomControl"
+             mc:Ignorable="d"  Name="QueryControl"
+             xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+             xmlns:i="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
+             xmlns:converters1="clr-namespace:GumtreeDominatorCore.Coverters;assembly=GumtreeDominatorCore">
+
+    <UserControl.Resources>
+        <converters1:IndexToRowNoConverter x:Key="DataGridRowToIndexConverter"/>
+        <converters1:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+        <Style x:Key="TabStyle" TargetType="TabItem">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabItem">
+                        <Border x:Name="BorderTabItem" BorderThickness="1" CornerRadius="10,10,0,0" Margin="5,0">
+                            <ContentPresenter VerticalAlignment="Center"
+                                              HorizontalAlignment="Center"
+                                              ContentSource="Header" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="BorderTabItem" Property="Background"
+                                        Value="{StaticResource AccentBaseColorBrush}" />
+                                <Setter TargetName="BorderTabItem" Property="BitmapEffect">
+                                    <Setter.Value>
+                                        <DropShadowBitmapEffect Color="#070852" ShadowDepth="10" />
+                                    </Setter.Value>
+                                </Setter>
+                                <Setter Property="Foreground" Value="White" />
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="False">
+                                <Setter TargetName="BorderTabItem" Property="Background" Value="#fae8fc" />
+                                <Setter TargetName="BorderTabItem" Property="BitmapEffect">
+                                    <Setter.Value>
+                                        <DropShadowBitmapEffect Color="#fad2d4" ShadowDepth="10" />
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="BorderTabItem" Property="Background"
+                                        Value="{StaticResource AccentBaseColorBrush}" />
+                                <Setter TargetName="BorderTabItem" Property="BitmapEffect">
+                                    <Setter.Value>
+                                        <DropShadowBitmapEffect ShadowDepth="10" Color="#070852" />
+                                    </Setter.Value>
+                                </Setter>
+                                <Setter Property="Foreground" Value="White" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="FontSize" Value="20" />
+            <Setter Property="FontWeight" Value="Normal" />
+            <Setter Property="Height" Value="40" />
+            <Setter Property="Width" Value="180" />
+        </Style>
+
+        <Style x:Key="TreeViewItemStyle" TargetType="TreeViewItem">
+            <Setter Property="IsExpanded" Value="True" />
+            <Setter Property="IsSelected" Value="{Binding IsInitiallySelected, Mode=OneTime}" />
+            <Setter Property="KeyboardNavigation.AcceptsReturn" Value="True" />            
+        </Style>
+        <HierarchicalDataTemplate x:Key="CheckBoxItemTemplate"  DataType="{x:Type local:AusAdPostQueryControl}" ItemsSource="{Binding Children, Mode=OneTime}">
+            <StackPanel Orientation="Horizontal">
+                <CheckBox Focusable="False" IsChecked="{Binding IsChecked}" VerticalAlignment="Center"  />
+                <ContentPresenter Content="{Binding Name, Mode=OneTime}" Margin="2,0" />
+            </StackPanel>
+        </HierarchicalDataTemplate>
+
+    </UserControl.Resources>
+
+    <Grid x:Name="MainGrid">
+        <TabControl>
+            <TabItem Header="Fill Details" FontWeight="Bold" Style="{StaticResource TabItemStyle}" >
+                <Grid Margin="20,20,20,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="300"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <!--load and select category-->
+                    <Grid Grid.Column="0" Margin="10,-10,10,10">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <!--load button here-->
+                        <Grid Grid.Row="0" Margin="10">
+                            <!--<Button Height="30" Width="200" Content="Load Category List"/>-->
+                            <Button Name="BtnLoadCategory" Style="{StaticResource ButtonStyle}"
+                                            Background="{DynamicResource AccentBaseColorBrush}" Width="300" Height="25"
+                                            VerticalAlignment="Top" Margin="10,0,0,0"
+                                            Command="{Binding LoadAllCategoryCommand}"
+                                            CommandParameter="{Binding CommandParameter}"
+                                    Content="Load All Category">
+
+                            </Button>
+                        </Grid>
+                        <!--Select category here-->
+                        <Grid Grid.Row="1" Margin="0,0,0,0">
+                            <GroupBox  Header="Select Category" >
+                                <Grid>
+                                    <TreeView  ItemsSource="{Binding lstCategory,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"
+                                               ItemContainerStyle="{StaticResource TreeViewItemStyle}" 
+                                               ItemTemplate="{StaticResource CheckBoxItemTemplate}"   
+                                               ClipToBounds="false" Height="210" FontFamily="Segoe UI" FontSize="12" HorizontalAlignment="Left"  Margin="0,0,0,0"  VerticalAlignment="Top" Width="270" />
+
+
+                                    <!--<CheckBox  FontFamily="Segoe UI" FontSize="12" Content="Select All Categories" FontWeight="Normal" Foreground="White" Height="16" HorizontalAlignment="Left" Margin="6,6,0,0" Name="chkSelectAllCategories"  VerticalAlignment="Top" Visibility="Visible" />-->
+                                </Grid>
+                            </GroupBox>
+                        </Grid>
+                    </Grid>
+
+                    <!--Fill Ads required details-->
+                    <Grid Grid.Column="1">
+                        <GroupBox Header="Ads Details">
+                            <Grid>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                                    <StackPanel Orientation="Horizontal" Margin="20,10,0,0">
+                                        <Label VerticalAlignment="Top" Width="200"
+                                           Content="Ad Title"
+                                           HorizontalAlignment="Left" Height="25" />
+                                        <TextBox Text="{Binding AusCreateAdPostInfo.AdTitle,UpdateSourceTrigger=PropertyChanged}" x:Name="Txttitle" Width="200" TextWrapping="Wrap"                                             
+                                             VerticalScrollBarVisibility="Auto" VerticalAlignment="Top" Height="25" FontWeight="SemiBold" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="20,10,0,0">
+                                        <Label VerticalAlignment="Top" Width="200"
+                                           Content="Description"
+                                           HorizontalAlignment="Left" Height="25" />
+                                        <TextBox Text="{Binding AusCreateAdPostInfo.Description,UpdateSourceTrigger=PropertyChanged}" x:Name="TxtDescription" Width="200" TextWrapping="Wrap"                                             
+                                             VerticalScrollBarVisibility="Auto" VerticalAlignment="Top" Height="35" FontWeight="SemiBold" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="20,10,0,0">
+                                        <Label VerticalAlignment="Top" Width="200"
+                                           Content="Image Path"
+                                           HorizontalAlignment="Left" Height="25" />
+                                        <TextBox Text="{Binding AusCreateAdPostInfo.ImagePath,UpdateSourceTrigger=PropertyChanged}" x:Name="Txtimage" Width="200" TextWrapping="Wrap"                                             
+                                             VerticalScrollBarVisibility="Auto" VerticalAlignment="Top" Height="25" FontWeight="SemiBold"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="20,10,0,0">
+                                        <Label VerticalAlignment="Top" Width="200"
+                                           Content="Price"
+                                           HorizontalAlignment="Left" Height="25" />
+                                        <TextBox Text="{Binding AusCreateAdPostInfo.Price,UpdateSourceTrigger=PropertyChanged}" x:Name="TxtPrice" Width="200" TextWrapping="Wrap"                                             
+                                             VerticalScrollBarVisibility="Auto" VerticalAlignment="Top" Height="25" FontWeight="SemiBold" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="20,10,0,0">
+                                        <Label VerticalAlignment="Top" Width="200"
+                                           Content="Location"
+                                           HorizontalAlignment="Left" Height="25" />
+                                        <TextBox Text="{Binding AusCreateAdPostInfo.Location,UpdateSourceTrigger=PropertyChanged}" x:Name="TxtLocation" Width="200" TextWrapping="Wrap"                                             
+                                             VerticalScrollBarVisibility="Auto" VerticalAlignment="Top" Height="25" FontWeight="SemiBold"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="20,10,0,0">
+                                        <Label VerticalAlignment="Top" Width="200"
+                                           Content="Phone Number"
+                                           HorizontalAlignment="Left" Height="25" />
+                                        <TextBox Text="{Binding AusCreateAdPostInfo.PhoneNumber,UpdateSourceTrigger=PropertyChanged}" x:Name="TxtPhoneNumber" Width="200" TextWrapping="Wrap"                                             
+                                             VerticalScrollBarVisibility="Auto" VerticalAlignment="Top" Height="25" FontWeight="SemiBold"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="20,10,0,0" HorizontalAlignment="Center">                                       
+                                        <RadioButton IsChecked="{Binding AusCreateAdPostInfo.ForSale,UpdateSourceTrigger=PropertyChanged}" Name="forsaleitem" Content="for sale" FontWeight="Bold" Margin="30,0,0,0" ToolTip="I'm offering an item for sale"/>
+                                        <RadioButton IsChecked="{Binding AusCreateAdPostInfo.ToBuy,UpdateSourceTrigger=PropertyChanged}" Name="forbuy" Content="to buy" FontWeight="Bold" Margin="10,0,0,0" ToolTip="I want to find an item to buy"/>
+                                    </StackPanel>
+                                    <!--for add and import buttons-->
+                                    <StackPanel Orientation="Horizontal" Margin="210,10">
+                                        <Button Name="BtnAddToList" Style="{StaticResource ButtonStyle}"
+                                            Background="{DynamicResource AccentBaseColorBrush}" Width="100" Height="25"
+                                            VerticalAlignment="Top" Margin="10,0,0,0"
+                                            ToolTip="Add Ads Details"
+                                            Command="{Binding AddAusAdsCommand}"
+                                            CommandParameter="{Binding CommandParameter}">
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                                <Rectangle Width="15" Height="15" Fill="White" HorizontalAlignment="Center">
+                                                    <Rectangle.OpacityMask>
+                                                        <VisualBrush Stretch="Fill"
+                                                                 Visual="{StaticResource appbar_add_multiple}" />
+                                                    </Rectangle.OpacityMask>
+                                                </Rectangle>
+                                            </StackPanel>
+                                        </Button>
+                                        <!--<Button Name="BtnImportQuery" Style="{StaticResource ButtonStyle}"
+                                            Background="{DynamicResource AccentBaseColorBrush}" Width="100" Height="25"
+                                            VerticalAlignment="Top" Margin="10,0,0,0"
+                                            ToolTip="{DynamicResource LangKeyImportFromCsvTxt}"
+                                            Command="{Binding ImportAusadCommand}"
+                                            CommandParameter="{Binding CommandParameter}">
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                                                <Rectangle Width="15" Height="15" Fill="White" HorizontalAlignment="Center">
+                                                    <Rectangle.OpacityMask>
+                                                        <VisualBrush Stretch="Fill"
+                                                                 Visual="{StaticResource appbar_page_upload}" />
+                                                    </Rectangle.OpacityMask>
+                                                </Rectangle>
+                                            </StackPanel>
+                                        </Button>-->
+
+                                    </StackPanel>
+
+                                </StackPanel>
+                            </Grid>
+                        </GroupBox>
+                    </Grid>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Ads List" FontWeight="Bold" Style="{StaticResource TabItemStyle}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="30"/>
+                        <RowDefinition Height="1*"/>
+                    </Grid.RowDefinitions>
+                    <Grid Grid.Row="0">
+                        <!--<StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button Name="BtnImportQuery"  Foreground="White"  
+                 Command="{Binding ImportAusadCommand}"  CommandParameter="{Binding CommandParameter}"  Height="25" Width="150" VerticalAlignment="Top" Margin="10,0" ToolTip="Import From csv/txt file" >
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                            <Setter Property="Background" Value="{DynamicResource AccentBaseColorBrush}" />
+                            <Style.Triggers>
+                                <Trigger Property="IsEnabled" Value="false">
+                                    <Setter Property="Control.Background" Value="Gray" />
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                        <Rectangle Width="15" Height="15" Fill="White"  HorizontalAlignment="Center">
+                            <Rectangle.OpacityMask>
+                                <VisualBrush Stretch="Fill" Visual="{StaticResource appbar_page_upload}" />
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
+                        <TextBlock VerticalAlignment="Center" Margin="5,0" Text="Import Post Data"/>
+                    </StackPanel>
+                </Button>
+            </StackPanel>-->
+                    </Grid>
+                    <Grid Grid.Row="1">
+                        <GroupBox  FontWeight="Bold" BorderThickness="1" Foreground="white">
+                            <GroupBox.Header>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+
+                                        <TextBlock Text="{DynamicResource LangKeyQueriesList}" VerticalAlignment="Center" HorizontalAlignment="Left"/>
+
+                                        <mah:Badged Badge="{Binding ListQueryInfo.Count}" Margin="10,15,0,0">
+                                            <Label Content="Ads List" VerticalAlignment="Center"  FontWeight="Bold" 
+                           Foreground="GhostWhite"/>
+                                        </mah:Badged>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Grid.Column="1" Margin="5,0" HorizontalAlignment="Right">
+                                        <Button Background="Transparent" Command="{Binding DeleteMultipleAdCommand}">
+                                            <Button.Content>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Rectangle Fill="IndianRed" Height="20" Width="15" ToolTip="{DynamicResource LangKeyDeleteSelected}" >
+                                                        <Rectangle.OpacityMask>
+                                                            <VisualBrush Visual="{StaticResource appbar_delete}" Stretch="Fill"/>
+                                                        </Rectangle.OpacityMask>
+                                                    </Rectangle>
+                                                    <TextBlock Margin="5,0" HorizontalAlignment="Center" Foreground="White" VerticalAlignment="Center" Text="{DynamicResource LangKeyDeleteSelected}"/>
+                                                </StackPanel>
+                                            </Button.Content>
+                                        </Button>
+                                        <Button Background="Transparent" Click="ExportSelected" VerticalAlignment="Center" Margin="5,0">
+                                            <Button.Content>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Rectangle Fill="White" Height="17" Width="15" ToolTip="{DynamicResource LangKeyExportSelected}" >
+                                                        <Rectangle.OpacityMask>
+                                                            <VisualBrush Visual="{StaticResource appbar_cabinet_out}" Stretch="Fill"/>
+                                                        </Rectangle.OpacityMask>
+                                                    </Rectangle>
+                                                    <TextBlock Margin="5,0" HorizontalAlignment="Center" Foreground="White" VerticalAlignment="Center" Text="{DynamicResource LangKeyExportSelected}"/>
+                                                </StackPanel>
+                                            </Button.Content>
+                                        </Button>
+                                    </StackPanel>
+                                </Grid>
+                            </GroupBox.Header>
+
+                            <DataGrid x:Name="SearchQueries" Width="auto" Background="{DynamicResource UserControlBackgroundBrush}" AutoGenerateColumns="False"  CanUserAddRows="false"
+                                  ItemsSource="{Binding ListAdInfo}" CanUserDeleteRows="False"  MaxHeight="150" MinHeight="150" HorizontalAlignment="Stretch"
+                                  AlternationCount="{Binding ListQueryInfo.Count}" HorizontalScrollBarVisibility="Auto" VirtualizingPanel.IsVirtualizing="True"
+                                  EnableColumnVirtualization="False" EnableRowVirtualization="True" VirtualizingPanel.VirtualizationMode="Recycling">
+
+                                <DataGrid.Columns>
+                                    <DataGridTemplateColumn >
+                                        <DataGridTemplateColumn.HeaderTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                                                    <CheckBox IsChecked="{Binding DataContext.IsAllQuerySelected,RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}"/>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.HeaderTemplate>
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <CheckBox IsChecked="{Binding IsQuerySelected,UpdateSourceTrigger=PropertyChanged,Mode=TwoWay}" Margin="9,0"
+                                                       Click="OnQuerySelect"/>
+
+                                                <!--Content="{Binding Path=(ItemsControl.AlternationIndex), RelativeSource={RelativeSource AncestorType=DataGridRow}, Converter={StaticResource DataGridRowToIndexConverter}}"-->
+
+
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    <!--<DataGridTextColumn Width="*" FontSize="12" Binding ="{Binding AccountName}" IsReadOnly="True">
+                                        <DataGridTextColumn.Header>
+                                            <TextBlock Text="Account Name" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                                        </DataGridTextColumn.Header>
+                                    </DataGridTextColumn>-->
+                                    <DataGridTextColumn  Width="*"  FontSize="12"  Binding="{Binding AdTitle}" IsReadOnly="True">
+                                        <DataGridTextColumn.Header>
+                                            <TextBlock Text="AdTitle" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                                        </DataGridTextColumn.Header>
+                                    </DataGridTextColumn>
+                                    <DataGridTextColumn  Width="*"  FontSize="12"  Binding="{Binding Primarycategory}" IsReadOnly="True">
+                                        <DataGridTextColumn.Header>
+                                            <TextBlock Text="Primary Category" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                                        </DataGridTextColumn.Header>
+                                    </DataGridTextColumn>
+                                    <DataGridTextColumn  Width="*"  FontSize="12"  Binding="{Binding Secondarycategory}" IsReadOnly="True">
+                                        <DataGridTextColumn.Header>
+                                            <TextBlock Text="Secondary category" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                                        </DataGridTextColumn.Header>
+                                    </DataGridTextColumn>
+                                    <DataGridTextColumn  Width="*"  FontSize="12"  Binding="{Binding Tertiarycategory}" IsReadOnly="True">
+                                        <DataGridTextColumn.Header>
+                                            <TextBlock Text="Tertiary category" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                                        </DataGridTextColumn.Header>
+                                    </DataGridTextColumn>
+                                    <DataGridTextColumn  Width="*"  FontSize="12"  Binding="{Binding Description}" IsReadOnly="True">
+                                        <DataGridTextColumn.Header>
+                                            <TextBlock Text="Description" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                                        </DataGridTextColumn.Header>
+                                    </DataGridTextColumn>
+                                    <DataGridTextColumn  Width="*"  FontSize="12"  Binding="{Binding ImagePath}" IsReadOnly="True">
+                                        <DataGridTextColumn.Header>
+                                            <TextBlock Text="Images" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                                        </DataGridTextColumn.Header>
+                                    </DataGridTextColumn>
+                                    <DataGridTextColumn  Width="*"  FontSize="12"  Binding="{Binding Price}" IsReadOnly="True">
+                                        <DataGridTextColumn.Header>
+                                            <TextBlock Text="Price" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                                        </DataGridTextColumn.Header>
+                                    </DataGridTextColumn>
+                                    <DataGridTextColumn  Width="*"  FontSize="12"  Binding="{Binding PhoneNumber}" IsReadOnly="True">
+                                        <DataGridTextColumn.Header>
+                                            <TextBlock Text="Phone Number" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                                        </DataGridTextColumn.Header>
+                                    </DataGridTextColumn>
+                                    <DataGridTextColumn  Width="*"  FontSize="12"  Binding="{Binding Location}" IsReadOnly="True">
+                                        <DataGridTextColumn.Header>
+                                            <TextBlock Text="Location" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                                        </DataGridTextColumn.Header>
+                                    </DataGridTextColumn>
+                                    <DataGridTextColumn  Width="*"  FontSize="12"  Binding="{Binding ForSaleOrBuy}" IsReadOnly="True">
+                                        <DataGridTextColumn.Header>
+                                            <TextBlock Text="ForSaleOrBuy" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                                        </DataGridTextColumn.Header>
+                                    </DataGridTextColumn>
+                                    <!--<DataGridTextColumn  Width="*"  FontSize="12"  Binding="{Binding Website}" IsReadOnly="True">
+                            <DataGridTextColumn.Header>
+                                <TextBlock Text="Web Site" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                            </DataGridTextColumn.Header>
+                    </DataGridTextColumn>-->
+
+
+                                </DataGrid.Columns>
+                            </DataGrid>
+
+                        </GroupBox>
+                    </Grid>
+                </Grid>
+            </TabItem>
+        </TabControl>
+        <!--<Grid.RowDefinitions>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="1*"/>
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button Name="BtnImportQuery"  Foreground="White"  
+                 Command="{Binding ImportAusadCommand}"  CommandParameter="{Binding CommandParameter}"  Height="25" Width="150" VerticalAlignment="Top" Margin="10,0" ToolTip="Import From csv/txt file" >
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                            <Setter Property="Background" Value="{DynamicResource AccentBaseColorBrush}" />
+                            <Style.Triggers>
+                                <Trigger Property="IsEnabled" Value="false">
+                                    <Setter Property="Control.Background" Value="Gray" />
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                        <Rectangle Width="15" Height="15" Fill="White"  HorizontalAlignment="Center">
+                            <Rectangle.OpacityMask>
+                                <VisualBrush Stretch="Fill" Visual="{StaticResource appbar_page_upload}" />
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
+                        <TextBlock VerticalAlignment="Center" Margin="5,0" Text="Import Post Data"/>
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </Grid>
+        <Grid Grid.Row="1">
+            <GroupBox  FontWeight="Bold" BorderThickness="1" Foreground="white">
+                <GroupBox.Header>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                            -->
+        <!--<TextBlock Text="{DynamicResource LangKeyQueriesList}" VerticalAlignment="Center" HorizontalAlignment="Left"/>-->
+        <!--
+                            <mah:Badged Badge="{Binding ListQueryInfo.Count}" Margin="10,15,0,0">
+                                <Label Content="Ads List" VerticalAlignment="Center"  FontWeight="Bold" 
+                           Foreground="GhostWhite"/>
+                            </mah:Badged>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Grid.Column="1" Margin="5,0" HorizontalAlignment="Right">
+                            <Button Background="Transparent" Command="{Binding DeleteMultipleAdCommand}">
+                                <Button.Content>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Rectangle Fill="IndianRed" Height="20" Width="15" ToolTip="{DynamicResource LangKeyDeleteSelected}" >
+                                            <Rectangle.OpacityMask>
+                                                <VisualBrush Visual="{StaticResource appbar_delete}" Stretch="Fill"/>
+                                            </Rectangle.OpacityMask>
+                                        </Rectangle>
+                                        <TextBlock Margin="5,0" HorizontalAlignment="Center" Foreground="White" VerticalAlignment="Center" Text="{DynamicResource LangKeyDeleteSelected}"/>
+                                    </StackPanel>
+                                </Button.Content>
+                            </Button>
+                            <Button Background="Transparent" Click="ExportSelected" VerticalAlignment="Center" Margin="5,0">
+                                <Button.Content>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Rectangle Fill="White" Height="17" Width="15" ToolTip="{DynamicResource LangKeyExportSelected}" >
+                                            <Rectangle.OpacityMask>
+                                                <VisualBrush Visual="{StaticResource appbar_cabinet_out}" Stretch="Fill"/>
+                                            </Rectangle.OpacityMask>
+                                        </Rectangle>
+                                        <TextBlock Margin="5,0" HorizontalAlignment="Center" Foreground="White" VerticalAlignment="Center" Text="{DynamicResource LangKeyExportSelected}"/>
+                                    </StackPanel>
+                                </Button.Content>
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+                </GroupBox.Header>
+
+                <DataGrid x:Name="SearchQueries" Width="auto" Background="{DynamicResource UserControlBackgroundBrush}" AutoGenerateColumns="False"  CanUserAddRows="false"
+                                  ItemsSource="{Binding ListAdInfo}" CanUserDeleteRows="False"  MaxHeight="150" MinHeight="150" HorizontalAlignment="Stretch"
+                                  AlternationCount="{Binding ListQueryInfo.Count}" HorizontalScrollBarVisibility="Auto" VirtualizingPanel.IsVirtualizing="True"
+                                  EnableColumnVirtualization="False" EnableRowVirtualization="True" VirtualizingPanel.VirtualizationMode="Recycling">
+
+                    <DataGrid.Columns>
+                        <DataGridTemplateColumn >
+                            <DataGridTemplateColumn.HeaderTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                                        <CheckBox IsChecked="{Binding DataContext.IsAllQuerySelected,RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.HeaderTemplate>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <CheckBox IsChecked="{Binding IsQuerySelected,UpdateSourceTrigger=PropertyChanged,Mode=TwoWay}" Margin="9,0"
+                                                       Click="OnQuerySelect"/>
+                                    -->
+        <!-- Content="{Binding Path=(ItemsControl.AlternationIndex), RelativeSource={RelativeSource AncestorType=DataGridRow}, Converter={StaticResource DataGridRowToIndexConverter}}" -->
+        <!--
+
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTextColumn Width="*" FontSize="12" Binding ="{Binding AccountName}" IsReadOnly="True">
+                            <DataGridTextColumn.Header>
+                                <TextBlock Text="Account Name" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                            </DataGridTextColumn.Header>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn  Width="*"  FontSize="12"  Binding="{Binding AdTitle}" IsReadOnly="True">
+                            <DataGridTextColumn.Header>
+                                <TextBlock Text="AdTitle*" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                            </DataGridTextColumn.Header>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn  Width="*"  FontSize="12"  Binding="{Binding Main_category}" IsReadOnly="True">
+                            <DataGridTextColumn.Header>
+                                <TextBlock Text="Main Category*" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                            </DataGridTextColumn.Header>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn  Width="*"  FontSize="12"  Binding="{Binding Sub_category}" IsReadOnly="True">
+                            <DataGridTextColumn.Header>
+                                <TextBlock Text="Sub Category*" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                            </DataGridTextColumn.Header>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn  Width="*"  FontSize="12"  Binding="{Binding Description}" IsReadOnly="True">
+                            <DataGridTextColumn.Header>
+                                <TextBlock Text="Description*" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                            </DataGridTextColumn.Header>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn  Width="*"  FontSize="12"  Binding="{Binding ImagePath}" IsReadOnly="True">
+                            <DataGridTextColumn.Header>
+                                <TextBlock Text="Images" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                            </DataGridTextColumn.Header>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn  Width="*"  FontSize="12"  Binding="{Binding Price}" IsReadOnly="True">
+                            <DataGridTextColumn.Header>
+                                <TextBlock Text="Price*" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                            </DataGridTextColumn.Header>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn  Width="*"  FontSize="12"  Binding="{Binding PhoneNumber}" IsReadOnly="True">
+                            <DataGridTextColumn.Header>
+                                <TextBlock Text="Phone Number" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                            </DataGridTextColumn.Header>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn  Width="*"  FontSize="12"  Binding="{Binding Location}" IsReadOnly="True">
+                            <DataGridTextColumn.Header>
+                                <TextBlock Text="Location*" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                            </DataGridTextColumn.Header>
+                        </DataGridTextColumn>
+                        -->
+        <!--<DataGridTextColumn  Width="*"  FontSize="12"  Binding="{Binding Website}" IsReadOnly="True">
+                            <DataGridTextColumn.Header>
+                                <TextBlock Text="Web Site" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                            </DataGridTextColumn.Header>
+                        </DataGridTextColumn>-->
+        <!--
+
+                    </DataGrid.Columns>
+                </DataGrid>
+
+            </GroupBox>
+        </Grid>-->
+    </Grid>
+</UserControl>

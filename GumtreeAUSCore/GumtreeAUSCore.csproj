@@ -1,0 +1,265 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{48E167EA-4C69-40F7-BC51-10CBE83875D6}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>GumtreeAUSCore</RootNamespace>
+    <AssemblyName>GumtreeAUSCore</AssemblyName>
+    <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="CefSharp">
+      <HintPath>..\..\gumtreedominator\packages\CefSharp.Common.107.1.120\lib\net452\CefSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="CefSharp.BrowserSubprocess.Core">
+      <HintPath>..\..\gumtreedominator\packages\CefSharp.Common.107.1.120\CefSharp\x86\CefSharp.BrowserSubprocess.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="CefSharp.Core">
+      <HintPath>..\..\gumtreedominator\packages\CefSharp.Common.107.1.120\lib\net452\CefSharp.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="CefSharp.Wpf">
+      <HintPath>..\..\gumtreedominator\packages\CefSharp.Wpf.107.1.120\lib\net452\CefSharp.Wpf.dll</HintPath>
+    </Reference>
+    <Reference Include="CommonServiceLocator, Version=2.0.5.0, Culture=neutral, PublicKeyToken=489b6accfaf20ef0, processorArchitecture=MSIL">
+      <HintPath>..\..\gumtreedominator\packages\CommonServiceLocator.2.0.5\lib\net46\CommonServiceLocator.dll</HintPath>
+    </Reference>
+    <Reference Include="HtmlAgilityPack, Version=1.11.24.0, Culture=neutral, PublicKeyToken=bd319b19eaf3b43a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\gumtreedominator\packages\HtmlAgilityPack.1.11.24\lib\Net45\HtmlAgilityPack.dll</HintPath>
+    </Reference>
+    <Reference Include="MahApps.Metro">
+      <HintPath>..\..\gumtreedominator\packages\MahApps.Metro.1.6.5\lib\net45\MahApps.Metro.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=12.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\..\gumtreedominator\packages\Newtonsoft.Json.12.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="NLog">
+      <HintPath>..\..\gumtreedominator\packages\NLog.4.7.4\lib\net45\NLog.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="protobuf-net, Version=2.3.7.0, Culture=neutral, PublicKeyToken=257b51d87d2e4d67, processorArchitecture=MSIL">
+      <HintPath>..\..\gumtreedominator\packages\protobuf-net.2.3.7\lib\net40\protobuf-net.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=4.0.4.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\gumtreedominator\packages\System.Runtime.CompilerServices.Unsafe.4.5.2\lib\netstandard1.0\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\gumtreedominator\packages\System.Threading.Tasks.Extensions.4.5.2\lib\portable-net45+win8+wp8+wpa81\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Unity.Abstractions, Version=5.11.1.0, Culture=neutral, PublicKeyToken=489b6accfaf20ef0, processorArchitecture=MSIL">
+      <HintPath>..\..\gumtreedominator\packages\Unity.Abstractions.5.11.1\lib\net46\Unity.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.Container, Version=5.11.1.0, Culture=neutral, PublicKeyToken=489b6accfaf20ef0, processorArchitecture=MSIL">
+      <HintPath>..\..\gumtreedominator\packages\Unity.Container.5.11.1\lib\net46\Unity.Container.dll</HintPath>
+    </Reference>
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AusFactories\AusAccountDbConnection.cs" />
+    <Compile Include="AusFactories\AusAccountUpdateFactory.cs" />
+    <Compile Include="AusFactories\AusCampaignDbConnection.cs" />
+    <Compile Include="AusFactories\AusJobProcessFactory.cs" />
+    <Compile Include="AusFactories\AusNetworkCoreFactory.cs" />
+    <Compile Include="AusFactories\AusQueryScraperFactory.cs" />
+    <Compile Include="AusFactories\AusReportFactory.cs" />
+    <Compile Include="AusFactories\AusUtilityFactory.cs" />
+    <Compile Include="AusLibrary\AusFunct.cs" />
+    <Compile Include="AusLibrary\AusJobProcess.cs" />
+    <Compile Include="AusLibrary\AusScraperActionTables.cs" />
+    <Compile Include="AusLibrary\BrowserManager\AusBrowserManager.cs" />
+    <Compile Include="AusLibrary\DAL\DbAccountService.cs" />
+    <Compile Include="AusLibrary\DAL\DbCampaignService.cs" />
+    <Compile Include="AusLibrary\DAL\DbGlobalService.cs" />
+    <Compile Include="AusLibrary\LoginProcess.cs" />
+    <Compile Include="AusLibrary\Processor\AdPosts\BaseAusAdPostProcessor.cs" />
+    <Compile Include="AusLibrary\Processor\Antiques\AntiquesProcessor.cs" />
+    <Compile Include="AusLibrary\Processor\Antiques\BaseAusAntiquesProcesssor.cs" />
+    <Compile Include="AusLibrary\Processor\BabyAndChildren\BabyAndChildrenProcessor.cs" />
+    <Compile Include="AusLibrary\Processor\BabyAndChildren\BaseAusBabyAndChildrenProcesssor.cs" />
+    <Compile Include="AusLibrary\Processor\BaseAusProcessor.cs" />
+    <Compile Include="AusLibrary\Processor\BoatsAndJetSkis\BaseAusBoatsAndJetSkisProcesssor.cs" />
+    <Compile Include="AusLibrary\Processor\BoatsAndJetSkis\BoatsAndJetSkisProcessor.cs" />
+    <Compile Include="AusLibrary\Processor\BooksMusicsAndGames\BaseAusBooksMusicsAndGamesProcesssor.cs" />
+    <Compile Include="AusLibrary\Processor\BooksMusicsAndGames\BooksMusicsAndGamesProcessor.cs" />
+    <Compile Include="AusLibrary\Processor\CarsProcessor\BaseAusCarsProcesssor.cs" />
+    <Compile Include="AusLibrary\Processor\CarsProcessor\CarsProcessor.cs" />
+    <Compile Include="AusLibrary\Processor\ClothingAndJewellery\BaseAusClothingAndJewelleryProcesssor.cs" />
+    <Compile Include="AusLibrary\Processor\ClothingAndJewellery\ClothingAndJewelleryProcessor.cs" />
+    <Compile Include="AusLibrary\Processor\Community\BaseAusCommunityProcesssor.cs" />
+    <Compile Include="AusLibrary\Processor\Community\CommunityProcessor.cs" />
+    <Compile Include="AusLibrary\Processor\EletronicsAndComputer\BaseAusEletronicsAndComputerProcesssor.cs" />
+    <Compile Include="AusLibrary\Processor\EletronicsAndComputer\EletronicsAndComputerProcessor.cs" />
+    <Compile Include="AusLibrary\Processor\HomeAndGarden\BaseAusHomeAndGardenProcessor.cs" />
+    <Compile Include="AusLibrary\Processor\HomeAndGarden\HomeAndGardenProcessor.cs" />
+    <Compile Include="AusLibrary\Processor\IQueryProcessor.cs" />
+    <Compile Include="AusLibrary\Processor\Jobs\BaseAusJobsProcesssor.cs" />
+    <Compile Include="AusLibrary\Processor\Jobs\JobsProcessor.cs" />
+    <Compile Include="AusLibrary\Processor\Pets\BaseAusPetsProcesssor.cs" />
+    <Compile Include="AusLibrary\Processor\Pets\PetsProcessor.cs" />
+    <Compile Include="AusLibrary\Processor\RealEstate\BaseAusRealEstateProcesssor.cs" />
+    <Compile Include="AusLibrary\Processor\RealEstate\RealEstateProcessor.cs" />
+    <Compile Include="AusLibrary\Processor\Resumes\BaseAusResumesProcesssor.cs" />
+    <Compile Include="AusLibrary\Processor\Resumes\ResumesProcessor.cs" />
+    <Compile Include="AusLibrary\Processor\ServiceForHire\BaseAusServiceForHireProcesssor.cs" />
+    <Compile Include="AusLibrary\Processor\ServiceForHire\ServiceForHireProcessor.cs" />
+    <Compile Include="AusLibrary\Processor\SportsAndFitness\BaseAusSportsAndFitnessProcesssor.cs" />
+    <Compile Include="AusLibrary\Processor\SportsAndFitness\SportsAndFitnessProcessor.cs" />
+    <Compile Include="AusLibrary\Processor\Tickets\BaseAusTicketsProcesssor.cs" />
+    <Compile Include="AusLibrary\Processor\Tickets\TicketsProcessor.cs" />
+    <Compile Include="AusLibrary\Process\AdPost\AusAdPostProcess.cs" />
+    <Compile Include="AusLibrary\Process\AntiquesProcess\AntiquesScraperProcess.cs" />
+    <Compile Include="AusLibrary\Process\BabyAndChildrenProcess\BabyAndChildrenScraperProcess.cs" />
+    <Compile Include="AusLibrary\Process\BoatsAndJetSkisProcess\BoatsAndJetSkisScraperProcess.cs" />
+    <Compile Include="AusLibrary\Process\BooksMusicsAndGamesProcess\BooksMusicsAndGamesScraperProcess.cs" />
+    <Compile Include="AusLibrary\Process\CarsProcess\CarsScraperProcess.cs" />
+    <Compile Include="AusLibrary\Process\ClothingAndJewelleryProcess\ClothingAndJewelleryScraperProcess.cs" />
+    <Compile Include="AusLibrary\Process\CommunityProcess\CommunityScraperProcess.cs" />
+    <Compile Include="AusLibrary\Process\EletronicsAndComputerProcess\EletronicsAndComputerScraperProcess.cs" />
+    <Compile Include="AusLibrary\Process\HomeAndGardenProcess\HomeAndGardenScraperProcess.cs" />
+    <Compile Include="AusLibrary\Process\JobsProcess\JobsScraperProcess.cs" />
+    <Compile Include="AusLibrary\Process\PetsProcess\PetsScraperProcess.cs" />
+    <Compile Include="AusLibrary\Process\RealEstateProcess\RealEstateScraperProcess.cs" />
+    <Compile Include="AusLibrary\Process\ResumesProcess\ResumesScraperProcess.cs" />
+    <Compile Include="AusLibrary\Process\ServiceForHireProcess\ServiceForHireScraperProcess.cs" />
+    <Compile Include="AusLibrary\Process\SportsAndFitnessProcess\SportsAndFitnessScraperProcess.cs" />
+    <Compile Include="AusLibrary\Process\TicketsProcess\TicketsScraperProcess.cs" />
+    <Compile Include="AusModel\AccountModel.cs" />
+    <Compile Include="AusModel\AusAdPostsModel.cs" />
+    <Compile Include="AusModel\AusData.cs" />
+    <Compile Include="AusModel\AusScrapedData.cs" />
+    <Compile Include="AusModel\AusScrapeResult.cs" />
+    <Compile Include="AusModel\CategoryModel.cs" />
+    <Compile Include="AusModel\DataScraperModel.cs" />
+    <Compile Include="AusModel\ModuleSetting.cs" />
+    <Compile Include="AusModel\SecondaryCategoryModel.cs" />
+    <Compile Include="AusModel\TertiaryCategoryModel.cs" />
+    <Compile Include="AusModel\TreeCategory.cs" />
+    <Compile Include="AusRequest\AusHttpHelper.cs" />
+    <Compile Include="AusResponseHandler\AntiquesResponseHandler\AntiquesScraperResponseHandler.cs" />
+    <Compile Include="AusResponseHandler\AusAdPostResponseHandler.cs" />
+    <Compile Include="AusResponseHandler\BabyAndChildrenResponseHandler\BabyAndChildrenScraperResponseHandler.cs" />
+    <Compile Include="AusResponseHandler\BoatsAndJetSkisResponseHandler\BoatsAndJetSkisScraperResponseHandler.cs" />
+    <Compile Include="AusResponseHandler\BooksMusicAndGamesResponseHandler\BooksMusicsAndGamesScraperResponseHandler.cs" />
+    <Compile Include="AusResponseHandler\CarsResponseHandler\CarScraperResponseHandler.cs" />
+    <Compile Include="AusResponseHandler\ClothingAndJewelleryResponseHandler\ClothingAndJewelleryScraperResponseHandler.cs" />
+    <Compile Include="AusResponseHandler\CommunityResponseHandler\CommunityScraperResponseHandler.cs" />
+    <Compile Include="AusResponseHandler\EletronicsAndComputerResponseHandler\EletronicsAndComputerScraperResponseHandler.cs" />
+    <Compile Include="AusResponseHandler\HomeAndGardenResponseHandler\HomeAndGardenScraperResponseHandler.cs" />
+    <Compile Include="AusResponseHandler\JobsResponseHandler\JobsScraperResponseHandler.cs" />
+    <Compile Include="AusResponseHandler\LogInResponseHandler.cs" />
+    <Compile Include="AusResponseHandler\MainPageResponseHandler.cs" />
+    <Compile Include="AusResponseHandler\PaginationResponseHandler\AntiquesScraperPaginationResponseHandler.cs" />
+    <Compile Include="AusResponseHandler\PaginationResponseHandler\BabyAndChildrenScraperPaginationResponseHandler.cs" />
+    <Compile Include="AusResponseHandler\PaginationResponseHandler\BoatsAndJetSkisScraperPaginationResponseHandler.cs" />
+    <Compile Include="AusResponseHandler\PaginationResponseHandler\BooksMusicsAndGamesScraperPaginationResponseHandler.cs" />
+    <Compile Include="AusResponseHandler\PaginationResponseHandler\CarsScraperPaginationResponseHandler.cs" />
+    <Compile Include="AusResponseHandler\PaginationResponseHandler\ClothingAndJewelleryScraperPaginationResponseHandler.cs" />
+    <Compile Include="AusResponseHandler\PaginationResponseHandler\CommunityScraperPaginationResponseHandler.cs" />
+    <Compile Include="AusResponseHandler\PaginationResponseHandler\EletronicsAndComputerScraperPaginationResponseHandler.cs" />
+    <Compile Include="AusResponseHandler\PaginationResponseHandler\HomeAndGardenScraperPaginationResponseHandler.cs" />
+    <Compile Include="AusResponseHandler\PaginationResponseHandler\JobsScraperPaginationResponseHandler.cs" />
+    <Compile Include="AusResponseHandler\PaginationResponseHandler\PetsScraperPaginationResponseHandler.cs" />
+    <Compile Include="AusResponseHandler\PaginationResponseHandler\RealEstateScraperPaginationResponseHandler.cs" />
+    <Compile Include="AusResponseHandler\PaginationResponseHandler\ResumesScraperPaginationResponseHandler.cs" />
+    <Compile Include="AusResponseHandler\PaginationResponseHandler\ServiceForHireScraperPaginationResponseHandler.cs" />
+    <Compile Include="AusResponseHandler\PaginationResponseHandler\SportsAndFitnessScraperPaginationResponseHandler.cs" />
+    <Compile Include="AusResponseHandler\PaginationResponseHandler\TicketsPaginationResponseHandler.cs" />
+    <Compile Include="AusResponseHandler\PetsResponseHandler\PetsScraperResponseHandler.cs" />
+    <Compile Include="AusResponseHandler\RealEstateResponseHandler\RealEstateScraperResponseHandler.cs" />
+    <Compile Include="AusResponseHandler\ResponseHandler.cs" />
+    <Compile Include="AusResponseHandler\ResumesResponseHandler\ResumesScraperResponseHandler.cs" />
+    <Compile Include="AusResponseHandler\ServiceForHireResponseHandler\ServiceForHireScraperResponseHandler.cs" />
+    <Compile Include="AusResponseHandler\SportsAndFitnessResponseHandler\SportsAndFitnessScraperResponseHandler.cs" />
+    <Compile Include="AusResponseHandler\TicketsResponseHandler\TicketsScraperResponseHandler.cs" />
+    <Compile Include="AusUtility\AusBaseFactoryBuilder.cs" />
+    <Compile Include="AusUtility\AusInitialize.cs" />
+    <Compile Include="AusUtility\HtmlAgilityHelper.cs" />
+    <Compile Include="AusViewModel\AdPost\AusAdPostsViewModel.cs" />
+    <Compile Include="AusViewModel\Scraper\AntiquesScraperViewModel.cs" />
+    <Compile Include="AusViewModel\Scraper\BabyAndChildrenScraperViewModel.cs" />
+    <Compile Include="AusViewModel\Scraper\BoatsAndJetSkisScraperViewModel.cs" />
+    <Compile Include="AusViewModel\Scraper\BooksMusicsAndGamesScraperViewModel.cs" />
+    <Compile Include="AusViewModel\Scraper\CarsScraperViewModel.cs" />
+    <Compile Include="AusViewModel\Scraper\ClothingAndJewelleryScraperViewModel.cs" />
+    <Compile Include="AusViewModel\Scraper\CommunityScraperViewModel.cs" />
+    <Compile Include="AusViewModel\Scraper\EletronicsAndComputerScraperViewModel.cs" />
+    <Compile Include="AusViewModel\Scraper\HomeandGardenScraperViewModel.cs" />
+    <Compile Include="AusViewModel\Scraper\JobsScraperViewModel.cs" />
+    <Compile Include="AusViewModel\Scraper\PetsScraperViewModel.cs" />
+    <Compile Include="AusViewModel\Scraper\RealEstateScraperViewModel.cs" />
+    <Compile Include="AusViewModel\Scraper\ResumesScraperViewModel.cs" />
+    <Compile Include="AusViewModel\Scraper\ServiceForHireScraperViewModel.cs" />
+    <Compile Include="AusViewModel\Scraper\SportsAndFitnessScraperViewModel.cs" />
+    <Compile Include="AusViewModel\Scraper\TicketsScraperViewModel.cs" />
+    <Compile Include="Class1.cs" />
+    <Compile Include="DbMigrations\AusAccountDbMigrations.cs" />
+    <Compile Include="DbMigrations\AusCampaignDbMigrations.cs" />
+    <Compile Include="DbMigrations\AusDbMigrationUnityExtension.cs" />
+    <Compile Include="Interface\IAusBaseFactory.cs" />
+    <Compile Include="Interface\IAusReportFactory.cs" />
+    <Compile Include="Interface\IAusUtilityFactory.cs" />
+    <Compile Include="Interface\IAusViewCampaign.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="UnityContainers\AusJobProcessUnityExtension.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Request\" />
+    <Folder Include="Response\" />
+    <Folder Include="ScraperClass\AUSScraper\" />
+    <Folder Include="Utility\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\gumtreedominator\EmbeddedBrowser\EmbeddedBrowser.csproj">
+      <Project>{21f00635-aaf7-466b-9214-a830ea9c8963}</Project>
+      <Name>EmbeddedBrowser</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\gumtreedominator\GumtreeDominatorCore\GumtreeDominatorCore.csproj">
+      <Project>{3fe539b0-70d8-4d0c-85f3-85dba5c574c9}</Project>
+      <Name>GumtreeDominatorCore</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\gumtreedominator\GumtreeDominatorUIUtility\GumtreeDominatorUIUtility.csproj">
+      <Project>{83b660c8-0ec0-45c0-8d77-23c340fb51a9}</Project>
+      <Name>GumtreeDominatorUIUtility</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

@@ -1,0 +1,408 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{029151C0-7BDC-4C33-ADB0-10262AC9B412}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>GumtreeAUSUI</RootNamespace>
+    <AssemblyName>GumtreeAUSUI</AssemblyName>
+    <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SignManifests>false</SignManifests>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestCertificateThumbprint>74AA34850385A8B0C8B56C8AE4141FD3EFBBB125</ManifestCertificateThumbprint>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestKeyFile>ComodoCertificate.pfx</ManifestKeyFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="CommonServiceLocator, Version=2.0.4.0, Culture=neutral, PublicKeyToken=489b6accfaf20ef0, processorArchitecture=MSIL">
+      <HintPath>..\..\gumtreedominator\packages\CommonServiceLocator.2.0.4\lib\net46\CommonServiceLocator.dll</HintPath>
+    </Reference>
+    <Reference Include="ControlzEx, Version=3.0.2.4, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\gumtreedominator\packages\ControlzEx.3.0.2.4\lib\net45\ControlzEx.dll</HintPath>
+    </Reference>
+    <Reference Include="MahApps.Metro, Version=1.6.5.1, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\gumtreedominator\packages\MahApps.Metro.1.6.5\lib\net46\MahApps.Metro.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\..\gumtreedominator\packages\Newtonsoft.Json.12.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="NLog">
+      <HintPath>..\..\gumtreedominator\packages\NLog.4.7.4\lib\net45\NLog.dll</HintPath>
+    </Reference>
+    <Reference Include="Prism, Version=7.2.0.1422, Culture=neutral, PublicKeyToken=40ee6c3a2184dc59, processorArchitecture=MSIL">
+      <HintPath>..\..\gumtreedominator\packages\Prism.Core.7.2.0.1422\lib\net45\Prism.dll</HintPath>
+    </Reference>
+    <Reference Include="Prism.Unity.Wpf, Version=7.2.0.1422, Culture=neutral, PublicKeyToken=40ee6c3a2184dc59, processorArchitecture=MSIL">
+      <HintPath>..\..\gumtreedominator\packages\Prism.Unity.7.2.0.1422\lib\net45\Prism.Unity.Wpf.dll</HintPath>
+    </Reference>
+    <Reference Include="Prism.Wpf, Version=7.2.0.1422, Culture=neutral, PublicKeyToken=40ee6c3a2184dc59, processorArchitecture=MSIL">
+      <HintPath>..\..\gumtreedominator\packages\Prism.Wpf.7.2.0.1422\lib\net45\Prism.Wpf.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=4.0.4.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\gumtreedominator\packages\System.Runtime.CompilerServices.Unsafe.4.5.2\lib\netstandard1.0\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\gumtreedominator\packages\System.Threading.Tasks.Extensions.4.5.2\lib\portable-net45+win8+wp8+wpa81\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ValueTuple, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\gumtreedominator\packages\System.ValueTuple.4.5.0\lib\net461\System.ValueTuple.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows.Interactivity, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\gumtreedominator\packages\Prism.Wpf.7.2.0.1422\lib\net45\System.Windows.Interactivity.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="Unity.Abstractions, Version=5.11.1.0, Culture=neutral, PublicKeyToken=489b6accfaf20ef0, processorArchitecture=MSIL">
+      <HintPath>..\..\gumtreedominator\packages\Unity.Abstractions.5.11.1\lib\net46\Unity.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.Container, Version=5.11.1.0, Culture=neutral, PublicKeyToken=489b6accfaf20ef0, processorArchitecture=MSIL">
+      <HintPath>..\..\gumtreedominator\packages\Unity.Container.5.11.1\lib\net46\Unity.Container.dll</HintPath>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Compile Include="AusCoreLibrary\AusAccountCountFactory.cs" />
+    <Compile Include="AusCoreLibrary\AusAccountToolsFactory.cs" />
+    <Compile Include="AusCoreLibrary\AusViewCampaignsFactory.cs" />
+    <Compile Include="AusViews\AdPosts\AusAdPost.xaml.cs">
+      <DependentUpon>AusAdPost.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="AusViews\Scraper\AntiquesScraper.xaml.cs">
+      <DependentUpon>AntiquesScraper.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="AusViews\Scraper\BabyandChildrenScraper.xaml.cs">
+      <DependentUpon>BabyandChildrenScraper.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="AusViews\Scraper\BoatsAndJetSkisScraper.xaml.cs">
+      <DependentUpon>BoatsAndJetSkisScraper.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="AusViews\Scraper\BooksMusicsAndGamesScraper.xaml.cs">
+      <DependentUpon>BooksMusicsAndGamesScraper.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="AusViews\Scraper\CarsScraper.xaml.cs">
+      <DependentUpon>CarsScraper.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="AusViews\Scraper\ClothingAndJewelleryScraper.xaml.cs">
+      <DependentUpon>ClothingAndJewelleryScraper.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="AusViews\Scraper\CommunityScraper.xaml.cs">
+      <DependentUpon>CommunityScraper.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="AusViews\Scraper\EletronicsAndComputerScraper.xaml.cs">
+      <DependentUpon>EletronicsAndComputerScraper.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="AusViews\Scraper\HomeandGardernScraper.xaml.cs">
+      <DependentUpon>HomeandGardernScraper.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="AusViews\Scraper\JobsScraper.xaml.cs">
+      <DependentUpon>JobsScraper.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="AusViews\Scraper\PetsScraper.xaml.cs">
+      <DependentUpon>PetsScraper.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="AusViews\Scraper\RealEstateScraper.xaml.cs">
+      <DependentUpon>RealEstateScraper.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="AusViews\Scraper\ResumesScraper.xaml.cs">
+      <DependentUpon>ResumesScraper.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="AusViews\Scraper\ServiceForHireScraper.xaml.cs">
+      <DependentUpon>ServiceForHireScraper.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="AusViews\Scraper\SportsAndFitnessScraper.xaml.cs">
+      <DependentUpon>SportsAndFitnessScraper.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="AusViews\Scraper\TicketsScraper.xaml.cs">
+      <DependentUpon>TicketsScraper.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="CustomControl\AusAdPostQueryControl.xaml.cs">
+      <DependentUpon>AusAdPostQueryControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="IoC\AusDominatorModule.cs" />
+    <Compile Include="Modules\GumtreePrismModule.cs" />
+    <Compile Include="Report\AntiquesScraperDetails.cs" />
+    <Compile Include="Report\AusAdPostDetailsReport.cs" />
+    <Compile Include="Report\BabyAndChildrenScraperDetails.cs" />
+    <Compile Include="Report\BoatsAndJetSkisScraperDetails.cs" />
+    <Compile Include="Report\BooksMusicsAndGamesScraperDetails.cs" />
+    <Compile Include="Report\CarScraperDetails.cs" />
+    <Compile Include="Report\ClothingAndJewelleryScraperDetails.cs" />
+    <Compile Include="Report\CommunityScraperDetails.cs" />
+    <Compile Include="Report\EletronicsAndComputerScraperDetails.cs" />
+    <Compile Include="Report\HomeAndGardenDetails.cs" />
+    <Compile Include="Report\JobsScraperDetails.cs" />
+    <Compile Include="Report\PetsScraperDetails.cs" />
+    <Compile Include="Report\RealEstateScraperDetails.cs" />
+    <Compile Include="Report\ResumesScraperDetails.cs" />
+    <Compile Include="Report\ServiceForHireScraperDetails.cs" />
+    <Compile Include="Report\SportsAndFitnessScraperDetails.cs" />
+    <Compile Include="Report\TicketsScraperDetails.cs" />
+    <Compile Include="TabManager\AccountTab.xaml.cs">
+      <DependentUpon>AccountTab.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="TabManager\AusAdPostTab.xaml.cs">
+      <DependentUpon>AusAdPostTab.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="TabManager\CampaignsTab.xaml.cs">
+      <DependentUpon>CampaignsTab.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="TabManager\ScraperTab.xaml.cs">
+      <DependentUpon>ScraperTab.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Utility\AdPosts\AusAdPostsBaseFactory.cs" />
+    <Compile Include="Utility\AdPosts\AusAdPostsReport.cs" />
+    <Compile Include="Utility\AdPosts\AusAdPostViewCampaign.cs" />
+    <Compile Include="Utility\AntiquesScraper\AntiquesScraperBaseFactory.cs" />
+    <Compile Include="Utility\AntiquesScraper\AntiquesScraperReport.cs" />
+    <Compile Include="Utility\AntiquesScraper\AntiquesScraperViewCampaign.cs" />
+    <Compile Include="Utility\BabyAndChildrenScraper\BabyAndChildrenScraperBaseFactory.cs" />
+    <Compile Include="Utility\BabyAndChildrenScraper\BabyAndChildrenScraperReport.cs" />
+    <Compile Include="Utility\BabyAndChildrenScraper\BabyAndChildrenScraperViewCampaign.cs" />
+    <Compile Include="Utility\BoatsAndJetSkisScraper\BoatsAndJetSkisScraperBaseFactory.cs" />
+    <Compile Include="Utility\BoatsAndJetSkisScraper\BoatsAndJetSkisScraperReport.cs" />
+    <Compile Include="Utility\BoatsAndJetSkisScraper\BoatsAndJetSkisScraperViewCampaign.cs" />
+    <Compile Include="Utility\BooksMusicsAndGamesScraper\BooksMusicsAndGamesScraperBaseFactory.cs" />
+    <Compile Include="Utility\BooksMusicsAndGamesScraper\BooksMusicsAndGamesScraperReport.cs" />
+    <Compile Include="Utility\BooksMusicsAndGamesScraper\BooksMusicsAndGamesScraperViewCampaign.cs" />
+    <Compile Include="Utility\CarScraper\CarScraperBaseFactory.cs" />
+    <Compile Include="Utility\CarScraper\CarScraperReport.cs" />
+    <Compile Include="Utility\CarScraper\CarScraperViewCampaign.cs" />
+    <Compile Include="Utility\ClothingAndJewellery\ClothingAndJewelleryScraperBaseFactory.cs" />
+    <Compile Include="Utility\ClothingAndJewellery\ClothingAndJewelleryScraperReport.cs" />
+    <Compile Include="Utility\ClothingAndJewellery\ClothingAndJewelleryScraperViewCampaign.cs" />
+    <Compile Include="Utility\CommunityScraper\CommunityScraperBaseFactory.cs" />
+    <Compile Include="Utility\CommunityScraper\CommunityScraperReport.cs" />
+    <Compile Include="Utility\CommunityScraper\CommunityScraperViewCampaign.cs" />
+    <Compile Include="Utility\EletronicsAndComputerScraper\EletronicsAndComputerScraperBaseFactory.cs" />
+    <Compile Include="Utility\EletronicsAndComputerScraper\EletronicsAndComputerScraperReport.cs" />
+    <Compile Include="Utility\EletronicsAndComputerScraper\EletronicsAndComputerScraperViewCampaign.cs" />
+    <Compile Include="Utility\HomeAndGardenScraper\HomeAndGardenScraperBaseFactory.cs" />
+    <Compile Include="Utility\HomeAndGardenScraper\HomeAndGardenScraperReport.cs" />
+    <Compile Include="Utility\HomeAndGardenScraper\HomeAndGardenScraperViewCampaign.cs" />
+    <Compile Include="Utility\JobsScraper\JobsScraperBaseFactory.cs" />
+    <Compile Include="Utility\JobsScraper\JobsScraperReport.cs" />
+    <Compile Include="Utility\JobsScraper\JobsScraperViewCampaign.cs" />
+    <Compile Include="Utility\PetsScraper\PetsScraperBaseFactory.cs" />
+    <Compile Include="Utility\PetsScraper\PetsScraperReport.cs" />
+    <Compile Include="Utility\PetsScraper\PetsScraperViewCampaign.cs" />
+    <Compile Include="Utility\RealEstateScraper\RealEstateScraperBaseFactory.cs" />
+    <Compile Include="Utility\RealEstateScraper\RealEstateScraperReport.cs" />
+    <Compile Include="Utility\RealEstateScraper\RealEstateScraperViewCampaign.cs" />
+    <Compile Include="Utility\ResumesScraper\ResumesScraperBaseFactory.cs" />
+    <Compile Include="Utility\ResumesScraper\ResumesScraperReport.cs" />
+    <Compile Include="Utility\ResumesScraper\ResumesScraperViewCampaign.cs" />
+    <Compile Include="Utility\ServiceForHireScraper\ServiceForHireScraperBaseFactory.cs" />
+    <Compile Include="Utility\ServiceForHireScraper\ServiceForHireScraperReport.cs" />
+    <Compile Include="Utility\ServiceForHireScraper\ServiceForHireScraperViewCampaign.cs" />
+    <Compile Include="Utility\SportsAndFitness\SportsAndFitnessScraperBaseFactory.cs" />
+    <Compile Include="Utility\SportsAndFitness\SportsAndFitnessScraperReport.cs" />
+    <Compile Include="Utility\SportsAndFitness\SportsAndFitnessScraperViewCampaign.cs" />
+    <Compile Include="Utility\TicketsScraper\TicketsScraperBaseFactory.cs" />
+    <Compile Include="Utility\TicketsScraper\TicketsScraperReport.cs" />
+    <Compile Include="Utility\TicketsScraper\TicketsScraperViewCampaign.cs" />
+    <Compile Include="ViewModel\AccountDetailsSelectorViewModel.cs" />
+    <Page Include="AusViews\AdPosts\AusAdPost.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="AusViews\Scraper\AntiquesScraper.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="AusViews\Scraper\BabyandChildrenScraper.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="AusViews\Scraper\BoatsAndJetSkisScraper.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="AusViews\Scraper\BooksMusicsAndGamesScraper.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="AusViews\Scraper\CarsScraper.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="AusViews\Scraper\ClothingAndJewelleryScraper.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="AusViews\Scraper\CommunityScraper.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="AusViews\Scraper\EletronicsAndComputerScraper.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="AusViews\Scraper\HomeandGardernScraper.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="AusViews\Scraper\JobsScraper.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="AusViews\Scraper\PetsScraper.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="AusViews\Scraper\RealEstateScraper.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="AusViews\Scraper\ResumesScraper.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="AusViews\Scraper\ServiceForHireScraper.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="AusViews\Scraper\SportsAndFitnessScraper.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="AusViews\Scraper\TicketsScraper.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="CustomControl\AccountReport.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="CustomControl\AusAdPostQueryControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="MainWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="AusCoreLibrary\AusCoreBuilder.cs" />
+    <Compile Include="AusCoreLibrary\AusInitialiser.cs" />
+    <Compile Include="AusCoreLibrary\AusTabHandlerFactory.cs" />
+    <Compile Include="CustomControl\AccountReport.xaml.cs">
+      <DependentUpon>AccountReport.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Factories\AusNetworkCollectionFactory.cs" />
+    <Compile Include="IoC\AusContainerExtension.cs" />
+    <Compile Include="MainWindow.xaml.cs">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Page Include="TabManager\AccountTab.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="TabManager\AusAdPostTab.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="TabManager\CampaignsTab.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="TabManager\ScraperTab.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="ComodoCertificate.pfx" />
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <ProjectReference Include="..\..\gumtreedominator\GumtreeDominatorCore\GumtreeDominatorCore.csproj">
+      <Project>{3fe539b0-70d8-4d0c-85f3-85dba5c574c9}</Project>
+      <Name>GumtreeDominatorCore</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\gumtreedominator\GumtreeDominatorUIUtility\GumtreeDominatorUIUtility.csproj">
+      <Project>{83b660c8-0ec0-45c0-8d77-23c340fb51a9}</Project>
+      <Name>GumtreeDominatorUIUtility</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\GumtreeAUSCore\GumtreeAUSCore.csproj">
+      <Project>{48e167ea-4c69-40f7-bc51-10cbe83875d6}</Project>
+      <Name>GumtreeAUSCore</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
